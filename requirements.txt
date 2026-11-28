@@ -14,6 +14,10 @@
 # tf 2.18 + tfdf 1.11 -> rompen por conflicto de protobuf (gencode 6.x vs 5.x).
 tensorflow==2.17.0            # motor base (Keras + ejecucion)
 tensorflow_decision_forests==1.10.0 ; sys_platform == "linux"   # modelo principal (Arboles / GBT) - solo Linux/WSL2
+# TF-DF 1.10 declares ydf and tf-keras without an upper bound. Pinned to the versions the
+# validated image resolved (pip show, 2026-11-28) so a rebuild cannot pull a newer pair.
+ydf==0.9.0 ; sys_platform == "linux"
+tf-keras==2.17.0
 
 # --- Datos ---
 pandas==2.2.3
